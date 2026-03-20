@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付 - 外卖APP</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 登录/注册模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>登录/注册</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tab-container">
+                    <button class="tab-btn active" data-tab="login">登录</button>
+                    <button class="tab-btn" data-tab="register">注册</button>
+                </div>
+                
+                <!-- 登录表单 -->
+                <div id="login" class="tab-content active">
+                    <div class="form-group">
+                        <label for="phone">手机号</label>
+                        <input type="tel" id="phone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码</label>
+                        <input type="password" id="password" placeholder="请输入密码">
+                    </div>
+                    <button class="btn-primary" id="loginBtn">登录</button>
+                    <div class="form-footer">
+                        <a href="#" id="forgotPassword">忘记密码？</a>
+                        <a href="#" id="smsLogin">验证码登录</a>
+                    </div>
+                </div>
+                
+                <!-- 注册表单 -->
+                <div id="register" class="tab-content">
+                    <div class="form-group">
+                        <label for="regPhone">手机号</label>
+                        <input type="tel" id="regPhone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="verifyCode">验证码</label>
+                        <div class="code-input">
+                            <input type="text" id="verifyCode" placeholder="请输入验证码">
+                            <button class="btn-secondary" id="sendCode">发送验证码</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">设置密码</label>
+                        <input type="password" id="regPassword" placeholder="请设置密码">
+                    </div>
+                    <button class="btn-primary" id="registerBtn">注册</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 支付页面 -->
+    <div class="app-container">
+        <!-- 顶部导航栏 -->
+        <header class="header" style="background-color: white; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between;">
+            <button class="back-btn" onclick="window.location.href='order-confirm.html'">←</button>
+            <h2 style="font-size: 16px; font-weight: 600;">支付</h2>
+            <span></span>
+        </header>
+
+        <!-- 支付内容 -->
+        <div class="payment-container">
+            <!-- 支付金额 -->
+            <div class="payment-amount">
+                <h3>支付金额</h3>
+                <div class="amount">¥62</div>
+            </div>
+
+            <!-- 支付方式 -->
+            <div class="payment-section">
+                <h4>选择支付方式</h4>
+                <div class="payment-option">
+                    <div class="payment-info">
+                        <input type="radio" id="wechat" name="payment" checked>
+                        <label for="wechat">微信支付</label>
+                    </div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=wechat%20pay%20icon%20simple%20flat%20design&image_size=square" alt="微信支付" style="width: 32px; height: 32px;">
+                </div>
+                <div class="payment-option">
+                    <div class="payment-info">
+                        <input type="radio" id="alipay" name="payment">
+                        <label for="alipay">支付宝</label>
+                    </div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=alipay%20icon%20simple%20flat%20design&image_size=square" alt="支付宝" style="width: 32px; height: 32px;">
+                </div>
+                <div class="payment-option">
+                    <div class="payment-info">
+                        <input type="radio" id="card" name="payment">
+                        <label for="card">银行卡</label>
+                    </div>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=credit%20card%20icon%20simple%20flat%20design&image_size=square" alt="银行卡" style="width: 32px; height: 32px;">
+                </div>
+            </div>
+
+            <!-- 订单信息 -->
+            <div class="order-info">
+                <h4>订单信息</h4>
+                <div class="info-item">
+                    <span>订单编号</span>
+                    <span>20260320001</span>
+                </div>
+                <div class="info-item">
+                    <span>商家</span>
+                    <span>麦当劳</span>
+                </div>
+                <div class="info-item">
+                    <span>商品</span>
+                    <span>巨无霸汉堡、薯条、可乐</span>
+                </div>
+                <div class="info-item">
+                    <span>下单时间</span>
+                    <span>2026-03-20 12:00:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部支付按钮 -->
+        <div class="payment-bar">
+            <button class="pay-btn" onclick="pay()">立即支付</button>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function pay() {
+            // 模拟支付过程
+            alert('正在支付...');
+            setTimeout(() => {
+                alert('支付成功！');
+                window.location.href = 'order-status.html';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 外卖APP</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 登录/注册模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>登录/注册</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tab-container">
+                    <button class="tab-btn active" data-tab="login">登录</button>
+                    <button class="tab-btn" data-tab="register">注册</button>
+                </div>
+                
+                <!-- 登录表单 -->
+                <div id="login" class="tab-content active">
+                    <div class="form-group">
+                        <label for="phone">手机号</label>
+                        <input type="tel" id="phone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码</label>
+                        <input type="password" id="password" placeholder="请输入密码">
+                    </div>
+                    <button class="btn-primary" id="loginBtn">登录</button>
+                    <div class="form-footer">
+                        <a href="#" id="forgotPassword">忘记密码？</a>
+                        <a href="#" id="smsLogin">验证码登录</a>
+                    </div>
+                </div>
+                
+                <!-- 注册表单 -->
+                <div id="register" class="tab-content">
+                    <div class="form-group">
+                        <label for="regPhone">手机号</label>
+                        <input type="tel" id="regPhone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="verifyCode">验证码</label>
+                        <div class="code-input">
+                            <input type="text" id="verifyCode" placeholder="请输入验证码">
+                            <button class="btn-secondary" id="sendCode">发送验证码</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">设置密码</label>
+                        <input type="password" id="regPassword" placeholder="请设置密码">
+                    </div>
+                    <button class="btn-primary" id="registerBtn">注册</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 个人中心页面 -->
+    <div class="app-container">
+        <!-- 顶部导航栏 -->
+        <header class="header" style="background-color: white; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between;">
+            <span></span>
+            <h2 style="font-size: 16px; font-weight: 600;">个人中心</h2>
+            <button class="settings-btn" onclick="alert('设置')">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=settings%20icon%20simple%20flat%20design&image_size=square" alt="设置" style="width: 24px; height: 24px;">
+            </button>
+        </header>
+
+        <!-- 个人信息 -->
+        <div class="profile-container">
+            <div class="user-info">
+                <div class="avatar">张</div>
+                <div class="user-details">
+                    <h3>张三</h3>
+                    <p>138****8000</p>
+                </div>
+                <button class="edit-profile" onclick="alert('编辑个人信息')">编辑</button>
+            </div>
+
+            <!-- 订单管理 -->
+            <div class="profile-menu">
+                <div class="menu-section">
+                    <h4>我的订单</h4>
+                    <div class="order-menu">
+                        <div class="order-menu-item" onclick="window.location.href='order-list.html'">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=order%20icon%20simple%20flat%20design&image_size=square" alt="全部订单">
+                            <span>全部订单</span>
+                        </div>
+                        <div class="order-menu-item" onclick="alert('待支付')">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=payment%20icon%20simple%20flat%20design&image_size=square" alt="待支付">
+                            <span>待支付</span>
+                        </div>
+                        <div class="order-menu-item" onclick="alert('待接单')">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=clock%20icon%20simple%20flat%20design&image_size=square" alt="待接单">
+                            <span>待接单</span>
+                        </div>
+                        <div class="order-menu-item" onclick="alert('配送中')">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=delivery%20icon%20simple%20flat%20design&image_size=square" alt="配送中">
+                            <span>配送中</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 其他功能 -->
+                <div class="menu-item" onclick="alert('我的地址')">
+                    <span>我的地址</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="menu-item" onclick="alert('我的优惠券')">
+                    <span>我的优惠券</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="menu-item" onclick="alert('我的收藏')">
+                    <span>我的收藏</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="menu-item" onclick="alert('客服中心')">
+                    <span>客服中心</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="menu-item" onclick="alert('关于我们')">
+                    <span>关于我们</span>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+
+            <!-- 退出登录 -->
+            <button class="logout-btn" onclick="alert('退出登录')">退出登录</button>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

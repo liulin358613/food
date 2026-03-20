@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>外卖APP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 登录/注册模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>登录/注册</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tab-container">
+                    <button class="tab-btn active" data-tab="login">登录</button>
+                    <button class="tab-btn" data-tab="register">注册</button>
+                </div>
+                
+                <!-- 登录表单 -->
+                <div id="login" class="tab-content active">
+                    <div class="form-group">
+                        <label for="phone">手机号</label>
+                        <input type="tel" id="phone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码</label>
+                        <input type="password" id="password" placeholder="请输入密码">
+                    </div>
+                    <button class="btn-primary" id="loginBtn">登录</button>
+                    <div class="form-footer">
+                        <a href="#" id="forgotPassword">忘记密码？</a>
+                        <a href="#" id="smsLogin">验证码登录</a>
+                    </div>
+                </div>
+                
+                <!-- 注册表单 -->
+                <div id="register" class="tab-content">
+                    <div class="form-group">
+                        <label for="regPhone">手机号</label>
+                        <input type="tel" id="regPhone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="verifyCode">验证码</label>
+                        <div class="code-input">
+                            <input type="text" id="verifyCode" placeholder="请输入验证码">
+                            <button class="btn-secondary" id="sendCode">发送验证码</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">设置密码</label>
+                        <input type="password" id="regPassword" placeholder="请设置密码">
+                    </div>
+                    <button class="btn-primary" id="registerBtn">注册</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 首页内容 -->
+    <div class="app-container">
+        <!-- 顶部搜索栏 -->
+        <header class="header">
+            <div class="search-bar">
+                <input type="text" placeholder="搜索商家、菜品" id="searchInput">
+                <button class="search-btn">搜索</button>
+            </div>
+        </header>
+
+        <!-- 分类导航 -->
+        <div class="category-nav">
+            <div class="category-item">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fast%20food%20icon%20simple%20flat%20design&image_size=square" alt="快餐">
+                <span>快餐</span>
+            </div>
+            <div class="category-item">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20food%20icon%20simple%20flat%20design&image_size=square" alt="中餐">
+                <span>中餐</span>
+            </div>
+            <div class="category-item">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=western%20food%20icon%20simple%20flat%20design&image_size=square" alt="西餐">
+                <span>西餐</span>
+            </div>
+            <div class="category-item">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dessert%20icon%20simple%20flat%20design&image_size=square" alt="甜点">
+                <span>甜点</span>
+            </div>
+            <div class="category-item">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=drink%20icon%20simple%20flat%20design&image_size=square" alt="饮品">
+                <span>饮品</span>
+            </div>
+        </div>
+
+        <!-- 推荐商家 -->
+        <div class="recommended-merchants">
+            <h3>推荐商家</h3>
+            <div class="merchant-list">
+                <!-- 商家卡片 1 -->
+                <div class="merchant-card" onclick="window.location.href='pages/merchant-detail.html'">
+                    <div class="merchant-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=restaurant%20exterior%20modern%20clean&image_size=landscape_4_3" alt="商家图片">
+                    </div>
+                    <div class="merchant-info">
+                        <h4>麦当劳</h4>
+                        <div class="merchant-meta">
+                            <span class="rating">⭐ 4.8</span>
+                            <span class="sales">月售1234</span>
+                            <span class="delivery-fee">¥15起送</span>
+                            <span class="delivery-time">30分钟</span>
+                        </div>
+                        <div class="merchant-tags">
+                            <span class="tag">汉堡</span>
+                            <span class="tag">快餐</span>
+                            <span class="tag">新品</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商家卡片 2 -->
+                <div class="merchant-card" onclick="window.location.href='pages/merchant-detail.html'">
+                    <div class="merchant-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20restaurant%20interior%20cozy&image_size=landscape_4_3" alt="商家图片">
+                    </div>
+                    <div class="merchant-info">
+                        <h4>老北京烤鸭</h4>
+                        <div class="merchant-meta">
+                            <span class="rating">⭐ 4.9</span>
+                            <span class="sales">月售2345</span>
+                            <span class="delivery-fee">¥20起送</span>
+                            <span class="delivery-time">40分钟</span>
+                        </div>
+                        <div class="merchant-tags">
+                            <span class="tag">烤鸭</span>
+                            <span class="tag">中餐</span>
+                            <span class="tag">招牌</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商家卡片 3 -->
+                <div class="merchant-card" onclick="window.location.href='pages/merchant-detail.html'">
+                    <div class="merchant-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coffee%20shop%20modern%20minimalist&image_size=landscape_4_3" alt="商家图片">
+                    </div>
+                    <div class="merchant-info">
+                        <h4>星巴克</h4>
+                        <div class="merchant-meta">
+                            <span class="rating">⭐ 4.7</span>
+                            <span class="sales">月售3456</span>
+                            <span class="delivery-fee">¥18起送</span>
+                            <span class="delivery-time">25分钟</span>
+                        </div>
+                        <div class="merchant-tags">
+                            <span class="tag">咖啡</span>
+                            <span class="tag">饮品</span>
+                            <span class="tag">甜点</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航栏 -->
+        <footer class="footer">
+            <div class="nav-item active" onclick="window.location.href='index.html'">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=home%20icon%20simple%20flat%20design&image_size=square" alt="首页">
+                <span>首页</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='pages/merchant-list.html'">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=list%20icon%20simple%20flat%20design&image_size=square" alt="商家">
+                <span>商家</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='pages/cart.html'">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=shopping%20cart%20icon%20simple%20flat%20design&image_size=square" alt="购物车">
+                <span>购物车</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='pages/profile.html'">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20profile%20icon%20simple%20flat%20design&image_size=square" alt="我的">
+                <span>我的</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 外卖APP</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 登录/注册模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>登录/注册</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tab-container">
+                    <button class="tab-btn active" data-tab="login">登录</button>
+                    <button class="tab-btn" data-tab="register">注册</button>
+                </div>
+                
+                <!-- 登录表单 -->
+                <div id="login" class="tab-content active">
+                    <div class="form-group">
+                        <label for="phone">手机号</label>
+                        <input type="tel" id="phone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码</label>
+                        <input type="password" id="password" placeholder="请输入密码">
+                    </div>
+                    <button class="btn-primary" id="loginBtn">登录</button>
+                    <div class="form-footer">
+                        <a href="#" id="forgotPassword">忘记密码？</a>
+                        <a href="#" id="smsLogin">验证码登录</a>
+                    </div>
+                </div>
+                
+                <!-- 注册表单 -->
+                <div id="register" class="tab-content">
+                    <div class="form-group">
+                        <label for="regPhone">手机号</label>
+                        <input type="tel" id="regPhone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="verifyCode">验证码</label>
+                        <div class="code-input">
+                            <input type="text" id="verifyCode" placeholder="请输入验证码">
+                            <button class="btn-secondary" id="sendCode">发送验证码</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">设置密码</label>
+                        <input type="password" id="regPassword" placeholder="请设置密码">
+                    </div>
+                    <button class="btn-primary" id="registerBtn">注册</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 购物车页面 -->
+    <div class="app-container">
+        <!-- 顶部导航栏 -->
+        <header class="header" style="background-color: white; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between;">
+            <button class="back-btn" onclick="window.location.href='merchant-detail.html'">←</button>
+            <h2 style="font-size: 16px; font-weight: 600;">购物车</h2>
+            <button class="clear-btn" id="clearCart">清空</button>
+        </header>
+
+        <!-- 购物车商品列表 -->
+        <div class="cart-container">
+            <div class="cart-items">
+                <!-- 商品 1 -->
+                <div class="cart-item">
+                    <input type="checkbox" class="item-checkbox" checked>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hamburger%20cheeseburger%20delicious&image_size=square" alt="商品图片">
+                    <div class="cart-item-info">
+                        <h4>巨无霸汉堡</h4>
+                        <p class="cart-item-desc">经典牛肉汉堡，配洋葱、酸黄瓜、番茄酱</p>
+                        <div class="cart-item-bottom">
+                            <div class="cart-item-price">¥25</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn minus">-</button>
+                                <span class="quantity">1</span>
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商品 2 -->
+                <div class="cart-item">
+                    <input type="checkbox" class="item-checkbox" checked>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=french%20fries%20crispy&image_size=square" alt="商品图片">
+                    <div class="cart-item-info">
+                        <h4>薯条</h4>
+                        <p class="cart-item-desc">金黄酥脆，口感绝佳</p>
+                        <div class="cart-item-bottom">
+                            <div class="cart-item-price">¥12</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn minus">-</button>
+                                <span class="quantity">1</span>
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商品 3 -->
+                <div class="cart-item">
+                    <input type="checkbox" class="item-checkbox" checked>
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coca%20cola%20drink%20glass&image_size=square" alt="商品图片">
+                    <div class="cart-item-info">
+                        <h4>可乐</h4>
+                        <p class="cart-item-desc">冰镇可乐，畅爽解渴</p>
+                        <div class="cart-item-bottom">
+                            <div class="cart-item-price">¥8</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn minus">-</button>
+                                <span class="quantity">1</span>
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 价格汇总 -->
+            <div class="cart-total">
+                <div class="total-row">
+                    <span>商品总价</span>
+                    <span>¥45</span>
+                </div>
+                <div class="total-row">
+                    <span>配送费</span>
+                    <span>¥15</span>
+                </div>
+                <div class="total-row">
+                    <span>打包费</span>
+                    <span>¥2</span>
+                </div>
+                <div class="total-row">
+                    <span>总计</span>
+                    <span class="total-amount">¥62</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部结算栏 -->
+        <div class="checkout-bar">
+            <div class="select-all">
+                <input type="checkbox" id="selectAll" checked>
+                <label for="selectAll">全选</label>
+            </div>
+            <div class="checkout-info">
+                <span>合计：¥<span id="checkoutTotal">62</span></span>
+            </div>
+            <button class="checkout-btn" onclick="window.location.href='order-confirm.html'">提交订单</button>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+</body>
+</html>

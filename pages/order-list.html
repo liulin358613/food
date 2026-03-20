@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的订单 - 外卖APP</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 登录/注册模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>登录/注册</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tab-container">
+                    <button class="tab-btn active" data-tab="login">登录</button>
+                    <button class="tab-btn" data-tab="register">注册</button>
+                </div>
+                
+                <!-- 登录表单 -->
+                <div id="login" class="tab-content active">
+                    <div class="form-group">
+                        <label for="phone">手机号</label>
+                        <input type="tel" id="phone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码</label>
+                        <input type="password" id="password" placeholder="请输入密码">
+                    </div>
+                    <button class="btn-primary" id="loginBtn">登录</button>
+                    <div class="form-footer">
+                        <a href="#" id="forgotPassword">忘记密码？</a>
+                        <a href="#" id="smsLogin">验证码登录</a>
+                    </div>
+                </div>
+                
+                <!-- 注册表单 -->
+                <div id="register" class="tab-content">
+                    <div class="form-group">
+                        <label for="regPhone">手机号</label>
+                        <input type="tel" id="regPhone" placeholder="请输入手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="verifyCode">验证码</label>
+                        <div class="code-input">
+                            <input type="text" id="verifyCode" placeholder="请输入验证码">
+                            <button class="btn-secondary" id="sendCode">发送验证码</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">设置密码</label>
+                        <input type="password" id="regPassword" placeholder="请设置密码">
+                    </div>
+                    <button class="btn-primary" id="registerBtn">注册</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 订单列表页面 -->
+    <div class="app-container">
+        <!-- 顶部导航栏 -->
+        <header class="header" style="background-color: white; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between;">
+            <button class="back-btn" onclick="window.location.href='profile.html'">←</button>
+            <h2 style="font-size: 16px; font-weight: 600;">我的订单</h2>
+            <span></span>
+        </header>
+
+        <!-- 订单状态筛选 -->
+        <div class="order-filter">
+            <button class="filter-btn active">全部</button>
+            <button class="filter-btn">待支付</button>
+            <button class="filter-btn">待接单</button>
+            <button class="filter-btn">配送中</button>
+            <button class="filter-btn">已完成</button>
+        </div>
+
+        <!-- 订单列表 -->
+        <div class="order-list-container">
+            <!-- 订单 1 -->
+            <div class="order-card" onclick="window.location.href='order-status.html'">
+                <div class="order-header">
+                    <span class="merchant-name">麦当劳</span>
+                    <span class="order-status">已完成</span>
+                </div>
+                <div class="order-content">
+                    <div class="order-item">
+                        <span>巨无霸汉堡 × 1</span>
+                        <span>¥25</span>
+                    </div>
+                    <div class="order-item">
+                        <span>薯条 × 1</span>
+                        <span>¥12</span>
+                    </div>
+                    <div class="order-item">
+                        <span>可乐 × 1</span>
+                        <span>¥8</span>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <span>订单时间：2026-03-20 12:00</span>
+                    <span class="order-total">总计：¥62</span>
+                </div>
+            </div>
+
+            <!-- 订单 2 -->
+            <div class="order-card" onclick="window.location.href='order-status.html'">
+                <div class="order-header">
+                    <span class="merchant-name">老北京烤鸭</span>
+                    <span class="order-status">已完成</span>
+                </div>
+                <div class="order-content">
+                    <div class="order-item">
+                        <span>烤鸭半只 × 1</span>
+                        <span>¥88</span>
+                    </div>
+                    <div class="order-item">
+                        <span>荷叶饼 × 10</span>
+                        <span>¥10</span>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <span>订单时间：2026-03-19 18:30</span>
+                    <span class="order-total">总计：¥118</span>
+                </div>
+            </div>
+
+            <!-- 订单 3 -->
+            <div class="order-card" onclick="window.location.href='order-status.html'">
+                <div class="order-header">
+                    <span class="merchant-name">星巴克</span>
+                    <span class="order-status">已完成</span>
+                </div>
+                <div class="order-content">
+                    <div class="order-item">
+                        <span>美式咖啡 × 1</span>
+                        <span>¥28</span>
+                    </div>
+                    <div class="order-item">
+                        <span>提拉米苏 × 1</span>
+                        <span>¥32</span>
+                    </div>
+                </div>
+                <div class="order-footer">
+                    <span>订单时间：2026-03-19 14:00</span>
+                    <span class="order-total">总计：¥78</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
